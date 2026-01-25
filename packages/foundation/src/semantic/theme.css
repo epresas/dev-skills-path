@@ -1,0 +1,184 @@
+/* Imports */
+@import url("../primitives/colors.css");
+@import url("../primitives/typography.css");
+@import url("../primitives/spacing.css");
+
+/* Tailwind Mappings */
+
+/* 
+   --------------------------------------------------------------------------
+   LAYER 1: TAILWIND ADAPTER (@theme)
+   --------------------------------------------------------------------------
+   This block is EXCLUSIVE to Tailwind CSS v4.
+   It maps our universal CSS variables to Tailwind utility classes.
+   
+   - Tailwind Context: Creates classes like `bg-primary`, `text-muted`.
+   - Other Contexts (CSS Modules, Styled Components): IGNORE THIS BLOCK.
+*/
+@theme {
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  /* 
+     OPTIONAL: "Link" Tailwind to your variables.
+     If you uncomment this, `p-4` will use `var(--spacing-4)`. 
+     If you leave it commented, `p-4` will use hardcoded `1rem` (default behavior).
+     Both coexist perfectly.
+  */
+
+  /*
+  --spacing-1: var(--spacing-1);
+  --spacing-2: var(--spacing-2);
+  --spacing-3: var(--spacing-3);
+  --spacing-4: var(--spacing-4);
+  --spacing-8: var(--spacing-8);
+  */
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  /* 
+     --------------------------------------------------------------------------
+     LAYER 2: UNIVERSAL SEMANTIC TOKENS (:root)
+     --------------------------------------------------------------------------
+     This block defines standard CSS variables consumable by ANY tool.
+     (Tailwind, CSS Modules, Styled Components, Vanilla CSS).
+     
+     Use these variables directly in your code for portability.
+  */
+
+  /* Light Theme Mappings */
+  --background: var(--color-base-white);
+  --foreground: var(--color-zinc-950);
+  --card: var(--color-base-white);
+  --card-foreground: var(--color-zinc-950);
+  --popover: var(--color-base-white);
+  --popover-foreground: var(--color-zinc-950);
+  --primary: var(--color-zinc-900);
+  --primary-foreground: var(--color-zinc-50);
+  --secondary: var(--color-zinc-100);
+  --secondary-foreground: var(--color-zinc-900);
+  --muted: var(--color-zinc-100);
+  --muted-foreground: var(--color-zinc-500);
+  --accent: var(--color-zinc-100);
+  --accent-foreground: var(--color-zinc-900);
+  --destructive: var(--color-red-500);
+  --destructive-foreground: var(--color-red-500);
+  --border: var(--color-zinc-200);
+  --input: var(--color-zinc-200);
+  --ring: var(--color-zinc-400);
+  --chart-1: var(--color-chart-1);
+  --chart-2: var(--color-chart-2);
+  --chart-3: var(--color-chart-3);
+  --chart-4: var(--color-chart-4);
+  --chart-5: var(--color-chart-5);
+  --sidebar: var(--color-zinc-50);
+  --sidebar-foreground: var(--color-zinc-950);
+  --sidebar-primary: var(--color-zinc-900);
+  --sidebar-primary-foreground: var(--color-zinc-50);
+  --sidebar-accent: var(--color-zinc-100);
+  --sidebar-accent-foreground: var(--color-zinc-900);
+  --sidebar-border: var(--color-zinc-200);
+  --sidebar-ring: var(--color-zinc-400);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Dark Theme Mappings (V0 Blue Style) */
+    --background: var(--color-blue-950);
+    --foreground: var(--color-blue-50);
+    --card: var(--color-blue-900);
+    --card-foreground: var(--color-blue-50);
+    --popover: var(--color-blue-900);
+    --popover-foreground: var(--color-blue-50);
+    --primary: var(--color-indigo-600);
+    --primary-foreground: var(--color-blue-950);
+    --secondary: var(--color-violet-600);
+    --secondary-foreground: var(--color-blue-50);
+    --muted: var(--color-blue-800);
+    --muted-foreground: var(--color-zinc-400);
+    --accent: var(--color-indigo-600);
+    --accent-foreground: var(--color-blue-950);
+    --destructive: var(--color-red-900);
+    --destructive-foreground: var(--color-blue-50);
+    --border: oklch(25% 0.03 240deg);
+    --input: oklch(25% 0.03 240deg);
+    --ring: var(--color-indigo-600);
+
+    /* Sidebar logic from V0 */
+    --sidebar: var(--color-blue-900);
+    --sidebar-foreground: var(--color-blue-50);
+    --sidebar-primary: var(--color-indigo-600);
+    --sidebar-primary-foreground: var(--color-blue-950);
+    --sidebar-accent: var(--color-blue-800);
+    --sidebar-accent-foreground: var(--color-blue-50);
+    --sidebar-border: oklch(25% 0.03 240deg);
+    --sidebar-ring: var(--color-indigo-600);
+  }
+}
+
+/* Class-based Dark Mode support (V0 Blue Style) */
+.dark {
+  --background: var(--color-blue-950);
+  --foreground: var(--color-blue-50);
+  --card: var(--color-blue-900);
+  --card-foreground: var(--color-blue-50);
+  --popover: var(--color-blue-900);
+  --popover-foreground: var(--color-blue-50);
+  --primary: var(--color-indigo-600);
+  --primary-foreground: var(--color-blue-950);
+  --secondary: var(--color-violet-600);
+  --secondary-foreground: var(--color-blue-50);
+  --muted: var(--color-blue-800);
+  --muted-foreground: var(--color-zinc-400);
+  --accent: var(--color-indigo-600);
+  --accent-foreground: var(--color-blue-950);
+  --destructive: var(--color-red-900);
+  --destructive-foreground: var(--color-blue-50);
+  --border: oklch(25% 0.03 240deg);
+  --input: oklch(25% 0.03 240deg);
+  --ring: var(--color-indigo-600);
+  --sidebar: var(--color-blue-900);
+  --sidebar-foreground: var(--color-blue-50);
+  --sidebar-primary: var(--color-indigo-600);
+  --sidebar-primary-foreground: var(--color-blue-950);
+  --sidebar-accent: var(--color-blue-800);
+  --sidebar-accent-foreground: var(--color-blue-50);
+  --sidebar-border: oklch(25% 0.03 240deg);
+  --sidebar-ring: var(--color-indigo-600);
+}

@@ -1,0 +1,9 @@
+{
+  "Hero": {
+    "title": "DevSkillsPath",
+    "subtitle": "Evoluciona tu carrera como desarrollador(a)",
+    "description": "No te quedes atascado. Obtén un mapa personalizado basado en tus habilidades actuales y tus objetivos de carrera. Construido por desarrolladores, para desarrolladores.",
+    "startSkillDiagnosisButtonLabel": "Diagnóstica tus habilidades",
+    "howItWorksButtonLabel": "¿Cómo funciona?"
+  }
+}

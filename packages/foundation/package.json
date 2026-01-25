@@ -1,0 +1,15 @@
+{
+  "name": "@repo/foundation",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "lint": "stylelint \"src/**/*.css\""
+  },
+  "devDependencies": {
+    "stylelint": "^16.0.0",
+    "@repo/stylelint-config": "workspace:*"
+  },
+  "exports": {
+    "./index.css": "./src/index.css"
+  }
+}

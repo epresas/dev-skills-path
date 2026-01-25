@@ -1,0 +1,45 @@
+:root {
+  /* Base Palette (Extracted from V0) */
+  --color-base-white: oklch(100% 0 0deg);
+  --color-base-black: oklch(0% 0 0deg);
+
+  /* Grays (Zinc-like in OKLCH) */
+  --color-zinc-50: oklch(98.5% 0 0deg);
+  --color-zinc-100: oklch(97% 0 0deg);
+  --color-zinc-200: oklch(92.2% 0 0deg);
+  --color-zinc-300: oklch(87% 0 0deg);
+
+  /* Estimado */
+  --color-zinc-400: oklch(70.8% 0 0deg);
+  --color-zinc-500: oklch(55.6% 0 0deg);
+  --color-zinc-800: oklch(26.9% 0 0deg);
+  --color-zinc-900: oklch(20.5% 0 0deg);
+  --color-zinc-950: oklch(14.5% 0 0deg);
+
+  /* Calming Blue Palette (Extracted from V0) */
+  --color-blue-50: oklch(98% 0.01 240deg);
+  --color-blue-100: oklch(96% 0.015 240deg);
+  --color-blue-200: oklch(93% 0.015 240deg);
+  --color-blue-300: oklch(88% 0.02 240deg);
+  --color-blue-800: oklch(22% 0.025 240deg);
+  --color-blue-900: oklch(18% 0.025 240deg);
+  --color-blue-950: oklch(15% 0.02 240deg);
+  --color-indigo-500: oklch(55.% 0.18 260deg);
+  --color-indigo-600: oklch(65% 0.2 265deg);
+  --color-violet-500: oklch(48% 0.22 295deg);
+  --color-violet-600: oklch(55.% 0.22 295deg);
+
+  /* Semantic Palettes Raw Values (Charts, Destructive) */
+  --color-red-500: oklch(57.7% 0.245 27.325deg);
+
+  /* Destructive Light */
+  --color-red-900: oklch(39.6% 0.141 25.723deg);
+
+  /* Destructive Dark */
+
+  --color-chart-1: oklch(64.6% 0.222 41.116deg);
+  --color-chart-2: oklch(60% 0.118 184.704deg);
+  --color-chart-3: oklch(39.8% 0.070 227.392deg);
+  --color-chart-4: oklch(82.8% 0.189 84.429deg);
+  --color-chart-5: oklch(76.9% 0.188 70.080deg);
+}

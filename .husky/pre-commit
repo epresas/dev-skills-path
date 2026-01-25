@@ -1,0 +1,9 @@
+# Avoid commits to main branch
+current_branch=$(git symbolic-ref --short HEAD)
+if [ "$current_branch" = "main" ]; then
+  echo "❌ [Husky] Error: Commits directly to 'main' are disabled."
+  echo "💡 Solution: Create a branch (git checkout -b feature/my-feature) and commit there."
+  exit 1
+fi
+
+npx lint-staged

@@ -1,0 +1,8 @@
+current_branch=$(git symbolic-ref --short HEAD)
+
+if [ "$current_branch" = "main" ]; then
+  echo "❌ Error: direct push to main is not allowed."
+  echo "Use: create a branch first from main (e.g. git checkout -b feature/my-feature) "
+  echo "and push it to origin to create a PR (git push origin feature/my-feature)"
+  exit 1
+fi
