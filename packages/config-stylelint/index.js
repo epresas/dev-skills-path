@@ -15,6 +15,23 @@ export default {
       {
         "ignorePseudoClasses": ["global", "local"]
       }
+    ],
+    // 3. Ignore Tailwind v4 specific at-rules
+    "at-rule-no-unknown": [
+      true,
+      {
+        "ignoreAtRules": [
+          "theme",
+          "source",
+          "utility",
+          "variant",
+          "custom-variant",
+          "plugin",
+          "tailwind",
+          "apply",
+          "config"
+        ]
+      }
     ]
   },
   overrides: [
@@ -29,6 +46,22 @@ export default {
           true,
           {
             "ignorePseudoClasses": ["global", "local"]
+          }
+        ],
+        "at-rule-no-unknown": [
+          true,
+          {
+            "ignoreAtRules": [
+              "theme",
+              "source",
+              "utility",
+              "variant",
+              "custom-variant",
+              "plugin",
+              "tailwind",
+              "apply",
+              "config"
+            ]
           }
         ]
       }

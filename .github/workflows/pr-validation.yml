@@ -1,0 +1,55 @@
+name: PR Validation
+
+# Events that trigger the pipeline
+on:
+  pull_request:
+    # Only when the destination of the PR is the 'main' branch
+    branches: [main]
+    # Triggered when opening, editing the title, or pushing new commits (synchronize)
+    types: [opened, edited, synchronize]
+
+#   List of tasks (Jobs) to be executed
+jobs:
+  # Task 1: Validate that the PR title follows the Semantic Versioning standard (patch, minor, major)
+  validate-title:
+    # Version of Linux where it will be executed
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check PR Title (SemVer)
+        # Acción de terceros altamente confiable (amannn)
+        uses: amannn/action-semantic-pull-request@v5
+        env:
+          # Token generado automáticamente por GitHub para dar permisos a la acción
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          # Tipos permitidos. Si usas otro (ej: feat:), la acción fallará
+          types: |
+            major
+            minor
+            patch
+          # Regular expression to validate the title format
+          headerPattern: '^(\w+)(\(\w+\))?!?: (.+)$'
+
+  # Task 2: Execute Lints and Build in parallel and ultra-fast with Turbo
+  quality-check:
+    runs-on: ubuntu-latest
+    steps:
+      # Download the repository code to the virtual machine
+      - uses: actions/checkout@v4
+      
+      # Configure the pnpm package manager
+      - uses: pnpm/action-setup@v3
+        with: { version: 10 }
+      
+      # Configure the Node.js environment and use cache to make pnpm faster
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: 'pnpm' }
+      
+      # Install project dependencies
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Turbo Tasks (Lint & Build)
+        # 'pnpm turbo run' executes the tasks defined in turbo.json
+        # --parallel allows Turbo to run lint and build at the same time if there are no cross-dependencies
+        run: pnpm turbo run lint build --parallel

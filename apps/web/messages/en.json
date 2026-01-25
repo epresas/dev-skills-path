@@ -1,0 +1,9 @@
+{
+  "Hero": {
+    "title": "DevSkillsPath",
+    "subtitle": "Level up your developer career",
+    "description": "Stop feeling stuck. Get a personalized roadmap based on your current skills and career goals. Built by developers, for developers.",
+    "startSkillDiagnosisButtonLabel": "Start your skill diagnosis",
+    "howItWorksButtonLabel": "How it works"
+  }
+}

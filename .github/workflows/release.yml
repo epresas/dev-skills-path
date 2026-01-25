@@ -1,0 +1,39 @@
+name: Production Release
+
+# It triggers when there is a new commit direct in 'main' (usually via PR Merge)
+on:
+  push:
+    branches: [main]
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    # Permissions required for the action to create and publish a Git 'Tag'
+    permissions:
+      contents: write
+    steps:
+      # Download the code. fetch-depth: 0 is vital to bring the entire tag history
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      
+      # Dynamic script to determine how much to increment the version
+      - name: Determine Release Type
+        id: release_type
+        run: |
+          # Get the title of the last commit (the merge commit)
+          TITLE=$(git log -1 --pretty=%B)
+          # Si empieza por major/minor/patch, lo extraemos. Si no, por defecto es patch.
+          if [[ $TITLE =~ ^(major|minor|patch) ]]; then
+            echo "type=${BASH_REMATCH[1]}" >> $GITHUB_OUTPUT
+          else
+            echo "type=patch" >> $GITHUB_OUTPUT
+          fi
+
+      # Creates and publishes the Git Tag (e.g., v1.1.0)
+      - name: Create Version Tag
+        uses: anothrNick/github-tag-action@1.64.0
+        env:
+          # Automatic GITHUB_TOKEN to grant write permissions
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # The value calculated in the previous step (steps.release_type.outputs.type)
+          DEFAULT_BUMP: ${{ steps.release_type.outputs.type }}

@@ -1,0 +1,5 @@
+@import url("tailwindcss");
+@import url("@repo/foundation/index.css");
+
+/* Storybook specific styles can go here */
+@custom-variant dark (&:is(.dark *));
