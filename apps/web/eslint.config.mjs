@@ -1,18 +1,42 @@
 import { config as sharedConfig } from "@repo/eslint-config";
 import { FlatCompat } from "@eslint/eslintrc";
+import nextPlugin from "@next/eslint-plugin-next";
+import reactPlugin from "eslint-plugin-react";
+import hooksPlugin from "eslint-plugin-react-hooks";
 
 const compat = new FlatCompat({
-  // import.meta.dirname is available in Node.js 20.11+
   baseDirectory: import.meta.dirname,
 });
 
 /** @type {import("eslint").Linter.Config[]} */
 export default [
   ...sharedConfig,
-  // Extend Next.js core-web-vitals config using FlatCompat
-  // This ensures we get ALL rules from next/core-web-vitals (hooks, a11y, etc.)
-  ...compat.extends("next/core-web-vitals"),
+
+  // React - using compat because the plugin config is in legacy format
+  ...compat.config(reactPlugin.configs.recommended),
+  ...compat.config(reactPlugin.configs["jsx-runtime"]),
+
+  // React Hooks
+  ...compat.config(hooksPlugin.configs.recommended),
+
+  // Next.js
   {
-    ignores: [".next/**"]
-  }
+    plugins: {
+      "@next/next": nextPlugin,
+    },
+    rules: {
+      ...nextPlugin.configs.recommended.rules,
+      ...nextPlugin.configs["core-web-vitals"].rules,
+    },
+  },
+
+  // Custom settings
+  {
+    settings: {
+      react: {
+        version: "detect",
+      },
+    },
+    ignores: [".next/**"],
+  },
 ];
